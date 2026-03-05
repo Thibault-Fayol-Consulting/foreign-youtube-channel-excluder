@@ -1,6 +1,16 @@
 /**
- * foreign-youtube-channel-excluder - Script Google Ads for SMBs
- * Author: Thibault Fayol
+ * --------------------------------------------------------------------------
+ * foreign-youtube-channel-excluder - Google Ads Script for SMBs
+ * --------------------------------------------------------------------------
+ * Author: Thibault Fayol - Consultant SEA PME
+ * Website: https://thibaultfayol.com
+ * License: MIT
+ * --------------------------------------------------------------------------
  */
-var CONFIG = { TEST_MODE: true };
-function main(){ Logger.log("Excluding channels not matching target languages..."); }
+var CONFIG = { TEST_MODE: true, EXCLUDE_WORD: ".ru" };
+function main() {
+    Logger.log("Recherche de chaînes étrangères sur YouTube...");
+    var report = AdsApp.report("SELECT campaign.name, detail_placement_view.placement FROM detail_placement_view WHERE detail_placement_view.placement LIKE '%" + CONFIG.EXCLUDE_WORD + "%'");
+    var rows = report.rows();
+    while(rows.hasNext()) { Logger.log("Trouvé une chaîne bannie : " + rows.next()["detail_placement_view.placement"]); }
+}
